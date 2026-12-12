@@ -24,6 +24,30 @@
           "value": "满足两组操作等价的有限维策略若得分超过三分之二，必有至少一个混态制备。"
         }
       },
+      "review": {
+        "boundary_cases": "The dimension-zero implication has a false unit-vector premise. In other dimensions zero effects are allowed. For each parity coefficient the zero residue is the reference class and its equation is reflexive.",
+        "correspondence": {
+          "conclusion": "The average probability of guessing the requested coordinate correctly is at most two thirds for every model satisfying those hypotheses.",
+          "correspondence": "Ordering the two measurements by the coordinate guessed turns equation thirty-three into two traces for each input. Each parity class has three elements, so its uniform mean equals one third of the matrix sum used by the target.",
+          "definitions": "The model assigns unit complex vectors to pairs of residues modulo three and uses their rank-one projectors as density matrices. Two complete positive measurements give the Born probabilities used in the score.",
+          "hypotheses": "Every preparation has unit norm. Both measurement families contain positive semidefinite effects and each family sums to the identity. The three uniform mixtures for each of the two specified parity functions must agree.",
+          "reviewer": "site-review-iSAmgWuWh36i3hsu96CUg7pAE8OJi6LVwenHvNbe01w",
+          "scope": "The claim ranges over all finite complex dimensions. In any pure realization, compressing both measurements to the span of the nine unit vectors preserves positivity, completeness, Born probabilities and both preparation equalities. Footnote seven separately asks for the sharp bound when mixed preparations are allowed.",
+          "source_statement": "The arXiv version dated June 2021 proposes that a quantum model of the HTMB game using nine pure preparations cannot violate equation thirty-three. The conjecture appears in the paragraph immediately preceding footnote six on page seven."
+        },
+        "dependencies": "The frozen definitions use Mathlib Euclidean spaces, modular arithmetic and complex matrices. The cited Trureturing theorem proves the same implication via the same projector and score definitions.",
+        "domains": "The dimension is a natural number, the preparation labels are ordered pairs of residues modulo three, and each measurement has one effect per residue. The two parity coefficients are one and two modulo three.",
+        "evidence": {
+          "audit_sha256": "3b36a22764aae359e5a5ea043d6d9583f0c42112bb4c53c83f42fc29da23158e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5228f8a61b9db92b5543bf16283a38b9a74ea8bba2e048c34bc5692af7daf175"
+        },
+        "nonvacuity": "In every positive dimension one can take all preparations equal to a fixed unit vector and each effect equal to one third of the identity. The required matrix equalities and normalization then hold.",
+        "preparer": "site-publication-2eb08bca7ab99c14b61041b9c00830430b5493dc",
+        "reviewer": "site-review-iSAmgWuWh36i3hsu96CUg7pAE8OJi6LVwenHvNbe01w",
+        "source_sha256": "9b943e2b11d3756212e65eb108aad35a991feaca3800d5013b68da88176eb323",
+        "target_digest": "32218aa4a71c3d4e95e54e1e21a0f86522e43525ef973ed1fe127ea12d8cc19c"
+      },
       "source": {
         "authors": [
           "Armin Tavakoli",
@@ -37,7 +61,7 @@
         "revision": "2eb08bca7ab99c14b61041b9c00830430b5493dc",
         "sha256": "9b943e2b11d3756212e65eb108aad35a991feaca3800d5013b68da88176eb323"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "32218aa4a71c3d4e95e54e1e21a0f86522e43525ef973ed1fe127ea12d8cc19c"
     }
   }

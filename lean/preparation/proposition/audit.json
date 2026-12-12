@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At dimension zero there is no unit preparation. Any pure model on an arbitrary Hilbert space reduces to the span of the nine vectors, with dimension at most nine.",
+      "clause": "finite-dimensional-model",
+      "conclusion": "The theorem applies to the uniform guessing score for each admissible model in every finite dimension.",
+      "definitions": "The index type is the product of two copies of residues modulo three. Finite complex Euclidean space and square matrices describe the states and effects on a common space.",
+      "dependencies": "The types for modular residues, finite matrix indices, complex scalars and Euclidean vectors are supplied by Mathlib.",
+      "hypotheses": "The input pair and the measurement choice have uniform weights in the score. Purity, measurement validity and the parity conditions are imposed after quantifying over the model.",
+      "nonvacuity": "In dimension one, nine copies of a fixed unit vector and two measurements with uniform effects give an admissible model.",
+      "quantifiers": "The target quantifies over every natural dimension, every family on the nine ordered pairs, and both outcome-indexed measurement families before imposing their hypotheses.",
+      "scope_and_credit": "The game on page seven is attributed to Hameedi and coauthors. Tavakoli and the three coauthors of the cited paper state the pure-state conjecture about that game.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated vectors and repeated projectors are allowed. Changing a unit vector by a phase leaves the density matrix the same.",
+      "clause": "pure-preparations",
+      "conclusion": "The density matrices appearing in both mixture equations and both Born traces are the projectors of the nine normalized preparation vectors.",
+      "definitions": "The outer product uses a vector entry times the conjugate of a vector entry. This is the matrix of the rank-one orthogonal projector of a unit vector.",
+      "dependencies": "Mathlib supplies the complex conjugation and matrix outer product. The frozen projector expands to the same expression as the cited proof uses.",
+      "hypotheses": "The target requires unit norm for every preparation. The projector then has trace one and is positive semidefinite and idempotent, as the source requires.",
+      "nonvacuity": "A single unit vector can be used for all nine inputs in every positive dimension, and its repeated projectors satisfy both mixture conditions.",
+      "quantifiers": "Every one of the nine input pairs receives a complex vector, and the unit-norm premise applies separately to every such vector.",
+      "scope_and_credit": "The rank-one representation follows from the trace-one and idempotence conditions in the original authors' Definition Five. It expresses purity for all nine preparations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An effect may vanish. Effects can also be nonprojective, consistently with the source's general measurement definition.",
+      "clause": "two-measurements",
+      "conclusion": "The two valid measurements supply the probabilities for correctly guessing the first and second coordinates, respectively.",
+      "definitions": "The two outcome families are positive operator-valued measures. The matrix numeral one in each completeness equation is the identity.",
+      "dependencies": "Matrix positivity and the finite sum of effects use Mathlib. The source conditions are Definition Five and the Born rule in the opening of the hierarchy section.",
+      "hypotheses": "Each family consists of positive semidefinite matrices on the preparation space, and each sums separately to the identity matrix.",
+      "nonvacuity": "Assigning one third of the identity to every outcome in both families gives positive effects and satisfies completeness in every positive dimension.",
+      "quantifiers": "For each of the two measurements, positivity is required for each of its three effects and the sum is taken over all three residues.",
+      "scope_and_credit": "The original conjecture restricts preparations to pure states. The measurement definition in the same paper permits all positive operator-valued measures.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the zero residue the equation is reflexive. For any residue and second coordinate the corresponding first coordinate is uniquely determined modulo three.",
+      "clause": "two-operational-equivalences",
+      "conclusion": "All three uniform mixtures agree for each of the two parities, which is precisely the requirement that either parity carries no information.",
+      "definitions": "The filters select the pairs whose first coordinate plus the chosen coefficient times the second coordinate has the specified residue modulo three.",
+      "dependencies": "The frozen filters and finite sums use Mathlib modular arithmetic. The source's Equation Ten identifies preparation equivalences with equality of mixtures.",
+      "hypotheses": "Both preparation equivalences are simultaneous matrix equalities. Each parity has three fibres, and each fibre contains one input for each second coordinate.",
+      "nonvacuity": "Identical projectors at all nine labels satisfy every fibre equality, since the same projector occurs three times in each sum.",
+      "quantifiers": "For each of the two parity coefficients and every residue, the sum over the corresponding input class equals the sum over the zero class for that coefficient.",
+      "scope_and_credit": "Both parity functions are specified in the original game description on page seven. The two families of equalities each compare mixtures within that parity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The non-strict upper bound includes equality at two thirds. Individual terms may vanish. Each Born trace is real because its factors are Hermitian and the trace is cyclic.",
+      "clause": "score-and-upper-bound",
+      "conclusion": "The score is at most two thirds. Equality is permitted, and the statement expresses the positive universal implication of the original conjecture.",
+      "definitions": "For each input, the two real traces select the effects indexed by its first and second coordinates. Averaging over nine inputs and two coordinate choices gives the factor one eighteenth.",
+      "dependencies": "The frozen score is definitionally the same as the cited Trureturing score after expanding the projectors. The cited result concludes the same upper bound.",
+      "hypotheses": "The Born traces use unit-vector projectors and the respective positive complete measurements. Both preparation equivalences are required for the universal bound.",
+      "nonvacuity": "The identical-preparation strategy with all effects one third of the identity gives a score of one third and satisfies the hypotheses.",
+      "quantifiers": "The inequality follows for every choice of dimension, preparation family and measurement pair that satisfies all four premises of the target.",
+      "scope_and_credit": "Equation thirty-three is the score and threshold. The four source authors propose the exact pure-state bound near footnote six and Trureturing later proves it.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5228f8a61b9db92b5543bf16283a38b9a74ea8bba2e048c34bc5692af7daf175",
+  "repository": "lean4human/L4H-20261209-192708-76D8-PureStateHTMBBound",
+  "reviewer_operation": "site-review-iSAmgWuWh36i3hsu96CUg7pAE8OJi6LVwenHvNbe01w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section Four B on page seven specifies nine ternary inputs, two guesses, the two operational equivalences and the success probability in equation thirty-three. Its paragraph before footnote six formulates the exact pure-state conjecture. Definition Five on page three specifies valid states, measurements and purity. Page four gives the Born rule. The frozen manuscript and target account for all these clauses. Compression to the span of the nine unit vectors preserves Born probabilities and both equivalences on an arbitrary Hilbert space. Footnote seven separately asks for the sharp bound with mixed preparations.",
+  "source_digest": "9b943e2b11d3756212e65eb108aad35a991feaca3800d5013b68da88176eb323",
+  "target_id": "proposition"
+}
