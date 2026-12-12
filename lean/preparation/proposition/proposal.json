@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "In the Hameedi–Tavakoli–Marques–Bourennane (HTMB) random access code, Alice prepares a state for each pair of trits $x=(x_1,x_2)\\in\\mathbb{Z}_3^2$. Bob uses a three-outcome measurement $(M_b)_{b\\in\\mathbb{Z}_3}$ to guess $x_1$ or $(N_b)_{b\\in\\mathbb{Z}_3}$ to guess $x_2$. The input pair and the choice of coordinate are uniform. Prove that in every finite dimension,",
+      "id": "finite-dimensional-model",
+      "lean_fragment": "  ∀ (d : ℕ) (ψ : ZMod 3 × ZMod 3 → EuclideanSpace ℂ (Fin d))\n    (m n : ZMod 3 → Matrix (Fin d) (Fin d) ℂ),\n    (∀ x, ‖ψ x‖ = 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $x\\in\\mathbb{Z}_3^2$, let $\\psi_x\\in\\mathbb{C}^d$ be a unit vector and set $P_x=|\\psi_x\\rangle\\langle\\psi_x|$.",
+      "id": "pure-preparations",
+      "lean_fragment": "noncomputable def PureStateHTMB.projector {d : ℕ} (v : EuclideanSpace ℂ (Fin d)) :\n    Matrix (Fin d) (Fin d) ℂ :=\n  Matrix.vecMulVec (fun i => v i) (fun i => star (v i))\n\n/-- The average probability of correctly guessing one of the two trits. -/\nnoncomputable def PureStateHTMB.value {d : ℕ}\n    (ψ : ZMod 3 × ZMod 3 → EuclideanSpace ℂ (Fin d))\n    (m n : ZMod 3 → Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  (1 / 18) * ∑ x, ((PureStateHTMB.projector (ψ x) * m x.1).trace.re +\n    (PureStateHTMB.projector (ψ x) * n x.2).trace.re)\n\n/-- Tavakoli et al., arXiv:2010.04751v3, Section IV.B and Eq. (33). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (ψ : ZMod 3 × ZMod 3 → EuclideanSpace ℂ (Fin d))\n    (m n : ZMod 3 → Matrix (Fin d) (Fin d) ℂ),\n    (∀ x, ‖ψ x‖ = 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The effects $M_b$ and $N_b$ are positive semidefinite $d\\times d$ matrices with $\\sum_b M_b=\\sum_b N_b=I_d$.",
+      "id": "two-measurements",
+      "lean_fragment": "    ((∀ b, (m b).PosSemidef) ∧ ∑ b, m b = 1) →\n    ((∀ b, (n b).PosSemidef) ∧ ∑ b, n b = 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each of the modular sums $x_1+x_2$ and $x_1+2x_2$, the uniform mixtures of the three preparations in each of its three fibres are equal. Equivalently, with the indexing arithmetic taken modulo $3$, assume\n\n$$\n\\sum_{x\\,:\\,x_1+a x_2=k}P_x\n=\\sum_{x\\,:\\,x_1+a x_2=0}P_x\n\\qquad(a\\in\\{1,2\\},\\ k\\in\\mathbb{Z}_3).\n$$",
+      "id": "two-operational-equivalences",
+      "lean_fragment": "    (∀ a ∈ ({1, 2} : Finset (ZMod 3)), ∀ k : ZMod 3,\n      ∑ x ∈ Finset.univ.filter (fun x : ZMod 3 × ZMod 3 => x.1 + a * x.2 = k),\n        PureStateHTMB.projector (ψ x) =\n      ∑ x ∈ Finset.univ.filter (fun x : ZMod 3 × ZMod 3 => x.1 + a * x.2 = 0),\n        PureStateHTMB.projector (ψ x)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The input pair and the choice of coordinate are uniform. Prove that in every finite dimension, if the preparations are pure and satisfy both operational equivalences below, the average success probability obeys\n\n$$\n\\mathcal{A}_{\\mathrm{HTMB}}\n=\\frac{1}{18}\\sum_{x\\in\\mathbb{Z}_3^2}\n\\bigl(\\operatorname{Re}\\operatorname{tr}(P_xM_{x_1})\n+\\operatorname{Re}\\operatorname{tr}(P_xN_{x_2})\\bigr)\n\\le \\frac{2}{3}.\n$$",
+      "id": "score-and-upper-bound",
+      "lean_fragment": "noncomputable def PureStateHTMB.value {d : ℕ}\n    (ψ : ZMod 3 × ZMod 3 → EuclideanSpace ℂ (Fin d))\n    (m n : ZMod 3 → Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  (1 / 18) * ∑ x, ((PureStateHTMB.projector (ψ x) * m x.1).trace.re +\n    (PureStateHTMB.projector (ψ x) * n x.2).trace.re)\n\n/-- Tavakoli et al., arXiv:2010.04751v3, Section IV.B and Eq. (33). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (ψ : ZMod 3 × ZMod 3 → EuclideanSpace ℂ (Fin d))\n    (m n : ZMod 3 → Matrix (Fin d) (Fin d) ℂ),\n    (∀ x, ‖ψ x‖ = 1) →\n    ((∀ b, (m b).PosSemidef) ∧ ∑ b, m b = 1) →\n    ((∀ b, (n b).PosSemidef) ∧ ∑ b, n b = 1) →\n    (∀ a ∈ ({1, 2} : Finset (ZMod 3)), ∀ k : ZMod 3,\n      ∑ x ∈ Finset.univ.filter (fun x : ZMod 3 × ZMod 3 => x.1 + a * x.2 = k),\n        PureStateHTMB.projector (ψ x) =\n      ∑ x ∈ Finset.univ.filter (fun x : ZMod 3 × ZMod 3 => x.1 + a * x.2 = 0),\n        PureStateHTMB.projector (ψ x)) →\n    PureStateHTMB.value ψ m n ≤ 2 / 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2eb08bca7ab99c14b61041b9c00830430b5493dc",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the score as the average of the two Born probabilities over the nine inputs and gives the exact upper bound of two thirds for pure preparations satisfying both operational equivalences. It permits arbitrary three-outcome measurements.",
+      "credit": "Armin Tavakoli, Emmanuel Zambrini Cruzeiro, Roope Uola, and Alastair A. Abbott proposed the exact bound after reporting numerical evidence. Hameedi and coauthors supplied the communication game. Trureturing supplied the later formal proof cited in the publication.",
+      "motivation": "The Hameedi–Tavakoli–Marques–Bourennane game shows when pure preparations limit preparation contextuality. A success probability above two thirds under both operational equivalences forces at least one mixed preparation.",
+      "statement": "In the Hameedi–Tavakoli–Marques–Bourennane (HTMB) random access code, Alice prepares a state for each pair of trits $x=(x_1,x_2)\\in\\mathbb{Z}_3^2$. Bob uses a three-outcome measurement $(M_b)_{b\\in\\mathbb{Z}_3}$ to guess $x_1$ or $(N_b)_{b\\in\\mathbb{Z}_3}$ to guess $x_2$. The input pair and the choice of coordinate are uniform. Prove that in every finite dimension, if the preparations are pure and satisfy both operational equivalences below, the average success probability obeys\n\n$$\n\\mathcal{A}_{\\mathrm{HTMB}}\n=\\frac{1}{18}\\sum_{x\\in\\mathbb{Z}_3^2}\n\\bigl(\\operatorname{Re}\\operatorname{tr}(P_xM_{x_1})\n+\\operatorname{Re}\\operatorname{tr}(P_xN_{x_2})\\bigr)\n\\le \\frac{2}{3}.\n$$",
+      "title": "The pure-state conjecture for the Hameedi–Tavakoli–Marques–Bourennane inequality"
+    },
+    "zh": {
+      "contribution": "冻结命题对九种输入和两种猜测选择的玻恩概率取平均，并断言纯态制备满足两组操作等价时得分至多三分之二。两个测量都允许任意三结果正算子值测度。",
+      "credit": "阿明·塔瓦科利、埃马纽埃尔·赞布里尼·克鲁泽罗、罗佩·乌奥拉和阿拉斯泰尔·阿博特在报告数值证据后提出精确上界猜想。通信博弈来自哈米迪等人的论文。后来由 Trureturing 给出引文所列的形式化证明。",
+      "motivation": "Hameedi–Tavakoli–Marques–Bourennane 通信博弈可用来判断纯态限制何时影响制备情境性。在两组操作等价都成立时，成功概率超过三分之二意味着至少有一个混态制备。",
+      "statement": "在 Hameedi–Tavakoli–Marques–Bourennane（HTMB）随机存取码中，Alice 对每组三进制数字 $x=(x_1,x_2)\\in\\mathbb{Z}_3^2$ 制备一个量子态。Bob 用三结果测量 $(M_b)_{b\\in\\mathbb{Z}_3}$ 猜测 $x_1$，或用 $(N_b)_{b\\in\\mathbb{Z}_3}$ 猜测 $x_2$。输入对与待猜测坐标均匀选取。证明在任意有限维度，只要制备均为纯态且满足下列两组操作等价条件，平均成功概率就满足\n\n$$\n\\mathcal{A}_{\\mathrm{HTMB}}\n=\\frac{1}{18}\\sum_{x\\in\\mathbb{Z}_3^2}\n\\bigl(\\operatorname{Re}\\operatorname{tr}(P_xM_{x_1})\n+\\operatorname{Re}\\operatorname{tr}(P_xN_{x_2})\\bigr)\n\\le \\frac{2}{3}.\n$$",
+      "title": "Hameedi–Tavakoli–Marques–Bourennane 不等式的纯态猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-192708-76D8-PureStateHTMBBound",
+  "review_scope": {
+    "boundary_cases": "The dimension-zero implication has a false unit-vector premise. In other dimensions zero effects are allowed. For each parity coefficient the zero residue is the reference class and its equation is reflexive.",
+    "correspondence": {
+      "conclusion": "The average probability of guessing the requested coordinate correctly is at most two thirds for every model satisfying those hypotheses.",
+      "correspondence": "Ordering the two measurements by the coordinate guessed turns equation thirty-three into two traces for each input. Each parity class has three elements, so its uniform mean equals one third of the matrix sum used by the target.",
+      "definitions": "The model assigns unit complex vectors to pairs of residues modulo three and uses their rank-one projectors as density matrices. Two complete positive measurements give the Born probabilities used in the score.",
+      "hypotheses": "Every preparation has unit norm. Both measurement families contain positive semidefinite effects and each family sums to the identity. The three uniform mixtures for each of the two specified parity functions must agree.",
+      "reviewer": "site-review-iSAmgWuWh36i3hsu96CUg7pAE8OJi6LVwenHvNbe01w",
+      "scope": "The claim ranges over all finite complex dimensions. In any pure realization, compressing both measurements to the span of the nine unit vectors preserves positivity, completeness, Born probabilities and both preparation equalities. Footnote seven separately asks for the sharp bound when mixed preparations are allowed.",
+      "source_statement": "The arXiv version dated June 2021 proposes that a quantum model of the HTMB game using nine pure preparations cannot violate equation thirty-three. The conjecture appears in the paragraph immediately preceding footnote six on page seven."
+    },
+    "dependencies": "The frozen definitions use Mathlib Euclidean spaces, modular arithmetic and complex matrices. The cited Trureturing theorem proves the same implication via the same projector and score definitions.",
+    "domains": "The dimension is a natural number, the preparation labels are ordered pairs of residues modulo three, and each measurement has one effect per residue. The two parity coefficients are one and two modulo three.",
+    "nonvacuity": "In every positive dimension one can take all preparations equal to a fixed unit vector and each effect equal to one third of the identity. The required matrix equalities and normalization then hold.",
+    "preparer": "site-publication-2eb08bca7ab99c14b61041b9c00830430b5493dc",
+    "reviewer": "site-review-iSAmgWuWh36i3hsu96CUg7pAE8OJi6LVwenHvNbe01w",
+    "source_sha256": "9b943e2b11d3756212e65eb108aad35a991feaca3800d5013b68da88176eb323",
+    "target_digest": "32218aa4a71c3d4e95e54e1e21a0f86522e43525ef973ed1fe127ea12d8cc19c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Armin Tavakoli",
+      "Emmanuel Zambrini Cruzeiro",
+      "Roope Uola",
+      "Alastair A. Abbott"
+    ],
+    "locator": "Page seven, section four, subsection B, Mixed states as resources for quantum contextuality. Equation thirty-three and the conjecture paragraph immediately before footnote six.",
+    "path": "README.md",
+    "prior_credit": "Armin Tavakoli, Emmanuel Zambrini Cruzeiro, Roope Uola, and Alastair A. Abbott proposed the bound and reported numerical evidence. Trureturing later proved the exact upper bound for every finite dimension and every pair of three-outcome positive operator-valued measurements under both operational equivalences.",
+    "revision": "2eb08bca7ab99c14b61041b9c00830430b5493dc",
+    "sha256": "9b943e2b11d3756212e65eb108aad35a991feaca3800d5013b68da88176eb323"
+  },
+  "source_digest": "9b943e2b11d3756212e65eb108aad35a991feaca3800d5013b68da88176eb323",
+  "sources": {
+    "README.md": {
+      "sha256": "9b943e2b11d3756212e65eb108aad35a991feaca3800d5013b68da88176eb323"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators InnerProductSpace ComplexOrder\n\n/-- The density matrix of a unit vector preparation. -/\nnoncomputable def PureStateHTMB.projector {d : ℕ} (v : EuclideanSpace ℂ (Fin d)) :\n    Matrix (Fin d) (Fin d) ℂ :=\n  Matrix.vecMulVec (fun i => v i) (fun i => star (v i))\n\n/-- The average probability of correctly guessing one of the two trits. -/\nnoncomputable def PureStateHTMB.value {d : ℕ}\n    (ψ : ZMod 3 × ZMod 3 → EuclideanSpace ℂ (Fin d))\n    (m n : ZMod 3 → Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  (1 / 18) * ∑ x, ((PureStateHTMB.projector (ψ x) * m x.1).trace.re +\n    (PureStateHTMB.projector (ψ x) * n x.2).trace.re)\n\n/-- Tavakoli et al., arXiv:2010.04751v3, Section IV.B and Eq. (33). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (ψ : ZMod 3 × ZMod 3 → EuclideanSpace ℂ (Fin d))\n    (m n : ZMod 3 → Matrix (Fin d) (Fin d) ℂ),\n    (∀ x, ‖ψ x‖ = 1) →\n    ((∀ b, (m b).PosSemidef) ∧ ∑ b, m b = 1) →\n    ((∀ b, (n b).PosSemidef) ∧ ∑ b, n b = 1) →\n    (∀ a ∈ ({1, 2} : Finset (ZMod 3)), ∀ k : ZMod 3,\n      ∑ x ∈ Finset.univ.filter (fun x : ZMod 3 × ZMod 3 => x.1 + a * x.2 = k),\n        PureStateHTMB.projector (ψ x) =\n      ∑ x ∈ Finset.univ.filter (fun x : ZMod 3 × ZMod 3 => x.1 + a * x.2 = 0),\n        PureStateHTMB.projector (ψ x)) →\n    PureStateHTMB.value ψ m n ≤ 2 / 3\n",
+    "state": "preparing",
+    "target_digest": "32218aa4a71c3d4e95e54e1e21a0f86522e43525ef973ed1fe127ea12d8cc19c"
+  },
+  "target_id": "proposition"
+}
