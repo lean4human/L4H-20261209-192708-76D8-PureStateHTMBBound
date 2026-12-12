@@ -26,6 +26,36 @@ $$
 \qquad(a\in\{1,2\},\ k\in\mathbb{Z}_3).
 $$
 
+## Source attribution
+
+Authors: Armin Tavakoli, Emmanuel Zambrini Cruzeiro, Roope Uola, Alastair A. Abbott
+
+Location: Page seven, section four, subsection B, Mixed states as resources for quantum contextuality. Equation thirty-three and the conjecture paragraph immediately before footnote six.
+
+Armin Tavakoli, Emmanuel Zambrini Cruzeiro, Roope Uola, and Alastair A. Abbott proposed the bound and reported numerical evidence. Trureturing later proved the exact upper bound for every finite dimension and every pair of three-outcome positive operator-valued measurements under both operational equivalences.
+
+Previous manuscript commit: `d29f248d601f77ec1ac9929be72244690e6c78d7`
+
+## 中文题面
+
+在 Hameedi–Tavakoli–Marques–Bourennane（HTMB）随机存取码中，Alice 对每组三进制数字 $x=(x_1,x_2)\in\mathbb{Z}_3^2$ 制备一个量子态。Bob 用三结果测量 $(M_b)_{b\in\mathbb{Z}_3}$ 猜测 $x_1$，或用 $(N_b)_{b\in\mathbb{Z}_3}$ 猜测 $x_2$。输入对与待猜测坐标均匀选取。证明在任意有限维度，只要制备均为纯态且满足下列两组操作等价条件，平均成功概率就满足
+
+$$
+\mathcal{A}_{\mathrm{HTMB}}
+=\frac{1}{18}\sum_{x\in\mathbb{Z}_3^2}
+\bigl(\operatorname{Re}\operatorname{tr}(P_xM_{x_1})
++\operatorname{Re}\operatorname{tr}(P_xN_{x_2})\bigr)
+\le \frac{2}{3}.
+$$
+
+## Mathematical value
+
+A finite-dimensional strategy that satisfies both operational equivalences and scores above two thirds must use at least one mixed preparation.
+
+## 中文价值说明
+
+满足两组操作等价的有限维策略若得分超过三分之二，必有至少一个混态制备。
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
