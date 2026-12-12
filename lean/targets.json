@@ -16,12 +16,12 @@
         "en": {
           "statement": "In the Hameedi–Tavakoli–Marques–Bourennane (HTMB) random access code, Alice prepares a state for each pair of trits $x=(x_1,x_2)\\in\\mathbb{Z}_3^2$. Bob uses a three-outcome measurement $(M_b)_{b\\in\\mathbb{Z}_3}$ to guess $x_1$ or $(N_b)_{b\\in\\mathbb{Z}_3}$ to guess $x_2$. The input pair and the choice of coordinate are uniform. Prove that in every finite dimension, if the preparations are pure and satisfy both operational equivalences below, the average success probability obeys\n\n$$\n\\mathcal{A}_{\\mathrm{HTMB}}\n=\\frac{1}{18}\\sum_{x\\in\\mathbb{Z}_3^2}\n\\bigl(\\operatorname{Re}\\operatorname{tr}(P_xM_{x_1})\n+\\operatorname{Re}\\operatorname{tr}(P_xN_{x_2})\\bigr)\n\\le \\frac{2}{3}.\n$$",
           "title": "The pure-state conjecture for the Hameedi–Tavakoli–Marques–Bourennane inequality",
-          "value": "The bound would imply that any finite-dimensional strategy that satisfies both operational equivalences and scores above $2/3$ must use a mixed preparation."
+          "value": "A finite-dimensional strategy that satisfies both operational equivalences and scores above two thirds must use at least one mixed preparation."
         },
         "zh": {
           "statement": "在 Hameedi–Tavakoli–Marques–Bourennane（HTMB）随机存取码中，Alice 对每组三进制数字 $x=(x_1,x_2)\\in\\mathbb{Z}_3^2$ 制备一个量子态。Bob 用三结果测量 $(M_b)_{b\\in\\mathbb{Z}_3}$ 猜测 $x_1$，或用 $(N_b)_{b\\in\\mathbb{Z}_3}$ 猜测 $x_2$。输入对与待猜测坐标均匀选取。证明在任意有限维度，只要制备均为纯态且满足下列两组操作等价条件，平均成功概率就满足\n\n$$\n\\mathcal{A}_{\\mathrm{HTMB}}\n=\\frac{1}{18}\\sum_{x\\in\\mathbb{Z}_3^2}\n\\bigl(\\operatorname{Re}\\operatorname{tr}(P_xM_{x_1})\n+\\operatorname{Re}\\operatorname{tr}(P_xN_{x_2})\\bigr)\n\\le \\frac{2}{3}.\n$$",
           "title": "Hameedi–Tavakoli–Marques–Bourennane 不等式的纯态猜想",
-          "value": "这条上界意味着，满足两组操作等价条件的有限维策略若取得超过 $2/3$ 的成功概率，就必须使用混态制备。"
+          "value": "满足两组操作等价的有限维策略若得分超过三分之二，必有至少一个混态制备。"
         }
       },
       "source": {
@@ -31,11 +31,11 @@
           "Roope Uola",
           "Alastair A. Abbott"
         ],
-        "locator": "Section IV.B, “Mixed states as resources for quantum contextuality,” printed and PDF p. 7, Eq. (33) and the paragraph ending “we conjecture this to indeed be the case exactly” at footnote 6.",
+        "locator": "Page seven, section four, subsection B, Mixed states as resources for quantum contextuality. Equation thirty-three and the conjecture paragraph immediately before footnote six.",
         "path": "README.md",
-        "prior_credit": "Tavakoli, Zambrini Cruzeiro, Uola and Abbott state the conjecture and report numerical evidence in arXiv:2010.04751v3. TrureTuring proves the exact bound for every finite dimension and every pair of three-outcome POVMs under both operational equivalences in D5.S3.Quantum.Contextuality.PureStateHTMBBound.result.",
-        "revision": "d29f248d601f77ec1ac9929be72244690e6c78d7",
-        "sha256": "22012625510e4be05f6d73daf432b53ff1e5f060c426268a8cddee34fe5cbf53"
+        "prior_credit": "Armin Tavakoli, Emmanuel Zambrini Cruzeiro, Roope Uola, and Alastair A. Abbott proposed the bound and reported numerical evidence. Trureturing later proved the exact upper bound for every finite dimension and every pair of three-outcome positive operator-valued measurements under both operational equivalences.",
+        "revision": "2eb08bca7ab99c14b61041b9c00830430b5493dc",
+        "sha256": "9b943e2b11d3756212e65eb108aad35a991feaca3800d5013b68da88176eb323"
       },
       "state": "preparing",
       "target_digest": "32218aa4a71c3d4e95e54e1e21a0f86522e43525ef973ed1fe127ea12d8cc19c"
